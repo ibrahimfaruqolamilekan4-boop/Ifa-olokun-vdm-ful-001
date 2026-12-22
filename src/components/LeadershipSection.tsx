@@ -1,0 +1,59 @@
+import { GraduationCap, HeartHandshake, ShieldCheck } from 'lucide-react';
+import { portfolioData } from '../data/portfolioData';
+
+const ICONS = {
+  tuition: GraduationCap,
+  welfare: HeartHandshake,
+  mediation: ShieldCheck,
+} as const;
+
+export function LeadershipSection() {
+  const { leadership } = portfolioData;
+
+  return (
+    <section
+      id="leadership"
+      className="border-b border-[#E3DDD0] dark:border-[#1E3328] py-16 sm:py-20 lg:py-24"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl">
+          <p className="font-mono text-xs font-medium text-[#0D5C3E] dark:text-[#3ECF8E]">
+            {leadership.sectionLabel}
+          </p>
+          <h2 className="mt-3 font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#1A2420] dark:text-[#F4F1EA]">
+            {leadership.heading}
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-[#485952] dark:text-[#B9C4BE]">
+            {leadership.intro}
+          </p>
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {leadership.pillars.map((pillar) => {
+            const Icon = ICONS[pillar.id as keyof typeof ICONS] ?? ShieldCheck;
+            return (
+              <article
+                key={pillar.id}
+                className="flex flex-col justify-between rounded-2xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16] p-6 sm:p-7"
+              >
+                <div>
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FAF7F0] dark:bg-[#0A110E] text-[#0D5C3E] dark:text-[#3ECF8E]">
+                    <Icon className="h-5 w-5" />
+                  </div>
+
+                  <h3 className="mt-5 font-display text-2xl font-semibold text-[#1A2420] dark:text-[#F4F1EA]">
+                    {pillar.title}
+                  </h3>
+
+                  <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#485952] dark:text-[#B9C4BE]">
+                    {pillar.description}
+                  </p>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
