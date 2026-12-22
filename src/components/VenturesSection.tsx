@@ -1,17 +1,33 @@
 import { useState } from 'react';
-import { Building2, Phone, Sparkles } from 'lucide-react';
+import { Building2, CalendarCheck, Check, Copy, Phone, Sparkles } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
+import { Reveal } from './Reveal';
 
-export function VenturesSection() {
+interface VenturesSectionProps {
+  onOpenBooking: (optionId?: string) => void;
+}
+
+export function VenturesSection({ onOpenBooking }: VenturesSectionProps) {
   const { ventures, contact } = portfolioData;
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(contact.managementPhone);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   return (
     <section
       id="ventures"
-      className="border-b border-[#E3DDD0] dark:border-[#1E3328] py-16 sm:py-20 lg:py-24"
+      className="border-b border-[#E3DDD0] dark:border-[#1E3328] bg-[#FAF7F0] dark:bg-[#0A110E] py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <Reveal className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="font-mono text-xs font-medium text-[#0D5C3E] dark:text-[#3ECF8E]">
             {ventures.sectionLabel}
@@ -72,16 +88,27 @@ export function VenturesSection() {
                       {venture.title}
                     </h3>
 
-                    <p className="mt-3.5 text-sm sm:text-base leading-relaxed text-[#485952] dark:text-[#B9C4BE]">
+                    <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#485952] dark:text-[#B9C4BE]">
                       {venture.description}
                     </p>
                   </div>
 
-                  <ul className="mt-6 space-y-2 border-t border-[#E3DDD0] dark:border-[#1E3328] pt-5 text-sm text-[#485952] dark:text-[#B9C4BE] list-disc pl-5">
-                    {venture.highlights.map((highlight, idx) => (
-                      <li key={idx}>{highlight}</li>
-                    ))}
-                  </ul>
+                  <div className="mt-6 border-t border-[#E3DDD0] dark:border-[#1E3328] pt-5">
+                    <ul className="space-y-2 text-sm text-[#485952] dark:text-[#B9C4BE] list-disc pl-5">
+                      {venture.highlights.map((highlight, idx) => (
+                        <li key={idx}>{highlight}</li>
+                      ))}
+                    </ul>
+
+                    <button
+                      type="button"
+                      onClick={() => onOpenBooking(venture.bookingOptionId)}
+                      className="mt-5 inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[#0D5C3E]/30 dark:border-[#3ECF8E]/35 bg-[#0D5C3E]/6 dark:bg-[#3ECF8E]/10 px-4 py-2 text-sm font-semibold text-[#0D5C3E] dark:text-[#3ECF8E] whitespace-nowrap transition-colors hover:bg-[#0D5C3E] hover:text-[#FFFDF8] dark:hover:bg-[#3ECF8E] dark:hover:text-[#0A110E]"
+                    >
+                      <CalendarCheck className="h-4 w-4" />
+                      <span>Reserve / Inquire</span>
+                    </button>
+                  </div>
                 </div>
               </article>
             );
@@ -89,7 +116,7 @@ export function VenturesSection() {
         </div>
 
         {/* Management Bookings & Reservations Callout */}
-        <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16] p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16] p-6 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="font-mono text-xs font-medium text-[#A66E1B] dark:text-[#E5B869]">
               Bookings &amp; Reservations
@@ -101,15 +128,44 @@ export function VenturesSection() {
               </span>
             </p>
           </div>
-          <a
-            href={`tel:${contact.managementPhone}`}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#0D5C3E] dark:bg-[#3ECF8E] px-5 py-2.5 text-sm font-semibold text-[#FFFDF8] dark:text-[#0A110E] whitespace-nowrap shrink-0 transition-colors hover:bg-[#09452E] dark:hover:bg-[#5AD9A1]"
-          >
-            <Phone className="h-4 w-4" />
-            <span>Call {contact.managementPhone}</span>
-          </a>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#E3DDD0] dark:border-[#1E3328] bg-transparent px-4 py-2.5 text-sm font-medium text-[#485952] dark:text-[#B9C4BE] whitespace-nowrap hover:border-[#0D5C3E] dark:hover:border-[#3ECF8E]"
+            >
+              {copied ? (
+                <>
+                  <Check className="h-4 w-4 text-[#0D5C3E] dark:text-[#3ECF8E]" />
+                  <span>Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-4 w-4" />
+                  <span>Copy Number</span>
+                </>
+              )}
+            </button>
+
+            <a
+              href={`tel:${contact.managementPhone}`}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FAF7F0] dark:bg-[#0A110E] px-4 py-2.5 text-sm font-semibold text-[#1A2420] dark:text-[#F4F1EA] whitespace-nowrap hover:border-[#0D5C3E] dark:hover:border-[#3ECF8E]"
+            >
+              <Phone className="h-4 w-4 text-[#0D5C3E] dark:text-[#3ECF8E]" />
+              <span>Call Now</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => onOpenBooking()}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0D5C3E] dark:bg-[#3ECF8E] px-5 py-2.5 text-sm font-semibold text-[#FFFDF8] dark:text-[#0A110E] whitespace-nowrap transition-colors hover:bg-[#09452E] dark:hover:bg-[#5AD9A1]"
+            >
+              <CalendarCheck className="h-4 w-4" />
+              <span>WhatsApp Booking</span>
+            </button>
+          </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

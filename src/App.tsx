@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { About } from './components/About';
+import { BookingModal } from './components/BookingModal';
 import { CiaSection } from './components/CiaSection';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
@@ -25,6 +26,8 @@ function getInitialTheme(): ThemeMode {
 
 export default function App() {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
+  const [bookingOpen, setBookingOpen] = useState(false);
+  const [bookingOptionId, setBookingOptionId] = useState<string | undefined>(undefined);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -44,21 +47,39 @@ export default function App() {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
+  const openBooking = (optionId?: string) => {
+    setBookingOptionId(optionId);
+    setBookingOpen(true);
+  };
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#FAF7F0] dark:bg-[#0A110E] text-[#1A2420] dark:text-[#F4F1EA] transition-colors duration-200">
-        <Navbar theme={theme} onToggleTheme={toggleTheme} />
+        <Navbar
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onOpenBooking={() => openBooking()}
+        />
         <main>
-          <Hero theme={theme} onToggleTheme={toggleTheme} />
+          <Hero
+            theme={theme}
+            onToggleTheme={toggleTheme}
+            onOpenBooking={openBooking}
+          />
           <About />
-          <VenturesSection />
-          <CiaSection />
+          <VenturesSection onOpenBooking={openBooking} />
+          <CiaSection onOpenBooking={openBooking} />
           <LeadershipSection />
           <Timeline />
           <GallerySection />
-          <Contact />
+          <Contact onOpenBooking={openBooking} />
         </main>
         <Footer />
+        <BookingModal
+          isOpen={bookingOpen}
+          initialOptionId={bookingOptionId}
+          onClose={() => setBookingOpen(false)}
+        />
       </div>
     </MotionConfig>
   );

@@ -1,5 +1,18 @@
 export type MilestoneEra = 'Early Roots' | 'Education' | 'Ventures & Impact';
 
+export type GalleryFilterGroup =
+  | 'Heritage & Spiritual'
+  | 'Hospitality & Lounge'
+  | 'Lifestyle & Travel';
+
+export interface HeroPortrait {
+  id: string;
+  src: string;
+  alt: string;
+  label: string;
+  caption: string;
+}
+
 export interface JourneyMilestone {
   order: string;
   era: MilestoneEra;
@@ -16,6 +29,7 @@ export interface VentureCard {
   role: string;
   description: string;
   highlights: string[];
+  bookingOptionId: string;
   imageSrc: string;
   imageAlt: string;
   objectPosition?: 'object-top' | 'object-center';
@@ -24,17 +38,25 @@ export interface VentureCard {
 export interface LeadershipPillar {
   id: string;
   title: string;
+  statLabel: string;
   description: string;
 }
 
 export interface GalleryItem {
   id: string;
-  src?: string;
+  src: string;
   alt: string;
   title: string;
   caption: string;
   category: string;
+  filterGroup: GalleryFilterGroup;
   objectPosition?: 'object-top' | 'object-center';
+}
+
+export interface BookingOption {
+  id: string;
+  label: string;
+  description: string;
 }
 
 export interface SocialLink {
@@ -45,6 +67,7 @@ export interface SocialLink {
 
 export interface PortfolioData {
   endingName: string;
+  bookingOptions: BookingOption[];
   hero: {
     brandWordmark: string;
     fullName: string;
@@ -52,8 +75,7 @@ export interface PortfolioData {
     roles: string;
     location: string;
     intro: string;
-    portraitSrc: string;
-    portraitAlt: string;
+    portraits: HeroPortrait[];
     highlights: {
       value: string;
       label: string;
@@ -123,6 +145,33 @@ export interface PortfolioData {
 
 export const portfolioData: PortfolioData = {
   endingName: 'IFA OLOKUN OF FUL VDM OF FUL 001',
+  bookingOptions: [
+    {
+      id: 'amsterdam-lounge',
+      label: 'Amsterdam Lounge Table',
+      description: 'Reserve tables, VIP seating, or private hosting in Lokoja.',
+    },
+    {
+      id: 'games-center',
+      label: 'Relaxation & Games Center',
+      description: 'Group hangouts, recreation bookings, and lounge dining.',
+    },
+    {
+      id: 'event-nightlife',
+      label: 'Event / Nightlife Booking',
+      description: 'Hosting, event coordination, appearances, or nightlife promotion.',
+    },
+    {
+      id: 'mass-carnival',
+      label: 'Olokun Mass Carnival',
+      description: 'Sponsorship, vendor stalls, or performance inquiries.',
+    },
+    {
+      id: 'cia-partnership',
+      label: 'CIA Partnership / Student Support',
+      description: 'Collaborate on school outreach, textbooks, or welfare drives.',
+    },
+  ],
   hero: {
     brandWordmark: 'Ifa Olokun',
     fullName: 'Adeleye Dele Tanimola',
@@ -132,9 +181,29 @@ export const portfolioData: PortfolioData = {
     location: 'Lokoja, Kogi State',
     intro:
       'Adeleye Dele Tanimola, popularly known as Ifa Olokun (or simply Olokun), is a young, vibrant entrepreneur, philanthropist, spiritual leader, and influential figure in lifestyle and entertainment based in Lokoja, Kogi State. Shaped by resilience, compassion, and purpose, he has built a multifaceted portfolio spanning hospitality, nightlife, civic leadership, and nonprofit advocacy—consistently using his success to uplift others through humanitarian service and community development.',
-    portraitSrc: '/assets/aistudio/103458c1-a4ea-4571-b1ba-6dd618255dd6_9ad351fd.jpeg',
-    portraitAlt:
-      'Adeleye Dele Tanimola (Ifa Olokun) seated by the waterfront in all-white traditional attire with staff and beaded whisk',
+    portraits: [
+      {
+        id: 'waterfront-white',
+        src: '/assets/aistudio/103458c1-a4ea-4571-b1ba-6dd618255dd6_9ad351fd.jpeg',
+        alt: 'Adeleye Dele Tanimola (Ifa Olokun) seated by the waterfront in all-white traditional attire with staff and beaded whisk',
+        label: 'Heritage',
+        caption: 'Adeleye Dele Tanimola · Waterfront Heritage Portrait',
+      },
+      {
+        id: 'blue-agbada',
+        src: '/assets/aistudio/579b6f21-4696-47de-9c47-2d7326bb67f7_f0c9f06e.jpeg',
+        alt: 'Ifa Olokun in royal blue floral agbada with beaded white cap and staff',
+        label: 'Spiritual',
+        caption: 'Spiritual Leader & Cultural Presence · Lokoja',
+      },
+      {
+        id: 'lounge-host',
+        src: '/assets/aistudio/3721ee3e-884d-45d5-b42d-fb1cd96c198c_d18a131b.jpeg',
+        alt: 'Ifa Olokun smiling in a red outfit seated inside a lounge booth',
+        label: 'Lifestyle',
+        caption: 'King of Lifestyle & Nightlife · Hospitality Host',
+      },
+    ],
     highlights: [
       {
         value: '20+',
@@ -184,12 +253,13 @@ export const portfolioData: PortfolioData = {
         title: 'Ifa Olokun Relaxation & Games Center and Amsterdam Lounge',
         role: 'Entrepreneur & CEO',
         description:
-          'As an entrepreneur and CEO, Ifa Olokun owns and operates several thriving ventures, including the Ifa Olokun Relaxation and Games Center and the premier Amsterdam Lounge. Positioned as a leading hub for unwinding after demanding academic or work schedules, Amsterdam Lounge serves as a melting pot for patrons from diverse walks of life and social standings, combining quality service with an inviting atmosphere.',
+          'Owns and operates the Ifa Olokun Relaxation and Games Center and the premier Amsterdam Lounge—leading hubs for unwinding after demanding academic or work schedules, blending quality dining and service in an inviting atmosphere.',
         highlights: [
           'Ifa Olokun Relaxation and Games Center — recreation & community unwinding hub',
           'Amsterdam Lounge — premier hospitality venue in Lokoja',
-          'Welcoming patrons across diverse walks of life and social standings',
+          'Melting pot welcoming patrons from diverse walks of life',
         ],
+        bookingOptionId: 'amsterdam-lounge',
         imageSrc: '/assets/aistudio/47c2d5b3-f01f-44b1-b4b5-04ef169db68f_cf0ff1db.jpeg',
         imageAlt: 'Signature grilled fish and crispy fries platter served in hospitality dining',
         objectPosition: 'object-center',
@@ -200,12 +270,13 @@ export const portfolioData: PortfolioData = {
         title: 'King of Lifestyle & Nightlife · Olokun Mass Carnival',
         role: 'Entertainment Executive & Festival Convener',
         description:
-          'Driven by a deep passion for entertainment, Adeleye has carved out a prominent niche as the "King of Lifestyle and Nightlife." He works actively as a social event coordinator and nightlife promoter, curating memorable experiences across Kogi State. His excellence in this sector has earned him multiple awards and recognitions from various nightlife companies for his outstanding contributions to the industry. He is also the visionary convener of the Olokun Mass Carnival, an eagerly anticipated end-of-year cultural and entertainment festival that brings together thousands of residents and visitors in Lokoja.',
+          'Active social event coordinator and nightlife promoter curating memorable experiences across Kogi State. Honored with multiple industry awards from nightlife companies and convener of the annual Olokun Mass Carnival drawing thousands to Lokoja.',
         highlights: [
-          'Multiple awards & recognitions from nightlife companies across the industry',
-          'Social event coordination & nightlife promotion throughout Kogi State',
-          'Convener of the Olokun Mass Carnival — thousands of residents & visitors annually',
+          'Multiple awards & recognitions from nightlife companies',
+          'Social event coordination & promotion across Kogi State',
+          'Convener of Olokun Mass Carnival — thousands of residents & visitors',
         ],
+        bookingOptionId: 'mass-carnival',
         imageSrc: '/assets/aistudio/3721ee3e-884d-45d5-b42d-fb1cd96c198c_d18a131b.jpeg',
         imageAlt: 'Adeleye Dele Tanimola (Ifa Olokun) relaxing inside a lounge booth',
         objectPosition: 'object-top',
@@ -217,27 +288,28 @@ export const portfolioData: PortfolioData = {
     name: 'Campus Impact Alliance (CIA)',
     subtitle: 'Founded by Adeleye Dele Tanimola (Ifa Olokun)',
     intro:
-      'At the core of Ifa Olokun’s mission is a steadfast dedication to humanitarian service. He is the founder of the Campus Impact Alliance (CIA), a nonprofit organization tailored to easing the daily burdens faced by students. Through CIA, he provides institutional learning materials, transport fare stipends, foodstuffs, financial giveaways, and other critical welfare interventions on campus. Beyond tertiary institutions, his philanthropic outreach extends to pupils and students across primary and secondary schools.',
+      'At the core of Ifa Olokun’s mission is a steadfast dedication to humanitarian service. He founded the Campus Impact Alliance (CIA), a nonprofit easing the daily burdens faced by students on campus and extending outreach to pupils across primary and secondary schools.',
     imageSrc: '/assets/aistudio/153945d2-d746-4c62-9e88-03adf3920260_b495f92a.jpeg',
-    imageAlt: 'Adeleye Dele Tanimola (Ifa Olokun) standing outdoors in white traditional attire with staff',
+    imageAlt:
+      'Adeleye Dele Tanimola (Ifa Olokun) standing outdoors in white traditional attire with staff',
     interventions: [
       {
         order: '01',
         title: 'Institutional Learning Materials',
         description:
-          'Providing essential course textbooks, notebooks, and academic materials so students stay prepared for lectures and examinations.',
+          'Providing course textbooks, notebooks, and academic materials so students stay prepared for lectures and examinations.',
       },
       {
         order: '02',
         title: 'Transport Stipends & Foodstuffs',
         description:
-          'Relieving everyday financial strain through regular transport fare stipends, foodstuff sharing, and targeted financial giveaways.',
+          'Relieving daily financial strain through transport fare stipends, foodstuff sharing, and targeted financial giveaways.',
       },
       {
         order: '03',
         title: 'Primary & Secondary School Outreach',
         description:
-          'Extending humanitarian support beyond university walls to pupils and students across primary and secondary schools.',
+          'Extending humanitarian support beyond tertiary institutions to pupils and students in primary and secondary schools.',
       },
     ],
   },
@@ -245,25 +317,28 @@ export const portfolioData: PortfolioData = {
     sectionLabel: 'Student Leadership & Governance',
     heading: 'Advocacy, Welfare & Civic Mediation',
     intro:
-      'A passionate advocate for leadership and good governance, Adeleye has distinguished himself as a proactive student leader and youth mediator across campus and surrounding communities.',
+      'A passionate advocate for leadership and good governance, Adeleye stands as a proactive student leader, sponsor, and youth mediator across campus and surrounding communities.',
     pillars: [
       {
         id: 'tuition',
-        title: 'Tuition Sponsorship for 20+ Students',
+        title: 'Tuition Sponsorship',
+        statLabel: '20+ Students Sponsored',
         description:
-          'Personally sponsored the tuition fees of over 20 students across various academic departments so financial hardship does not cut their education short.',
+          'Personally sponsored the tuition fees of over 20 students across various academic departments so financial hardship does not interrupt their education.',
       },
       {
         id: 'welfare',
-        title: 'Academic Tutorials & Campus Amenities',
+        title: 'Tutorials & Campus Amenities',
+        statLabel: 'Direct Welfare Delivery',
         description:
-          'Organized academic tutorials and supplied essential campus amenities including fans and foodstuffs to improve daily student living and learning conditions.',
+          'Organized academic tutorials and supplied essential campus amenities including fans and foodstuffs to improve daily student living and study conditions.',
       },
       {
         id: 'mediation',
-        title: 'Community Mediation & Security Interface',
+        title: 'Mediation & Student Protection',
+        statLabel: 'Civic Bridge-Builder',
         description:
-          'Acts as a civic bridge-builder—mediating disputes between communities, interfacing between security agencies and students, securing the release and bail of detained students, and standing firmly against student harassment.',
+          'Mediates disputes between communities, interfaces between security agencies and students, secures the release and bail of detained students, and stands firmly against student harassment.',
       },
     ],
   },
@@ -313,7 +388,8 @@ export const portfolioData: PortfolioData = {
         period: 'ND',
         title: 'National Diploma in Business Education',
         location: 'Kogi State Polytechnic',
-        summary: 'Obtained a National Diploma (ND) in Business Education from Kogi State Polytechnic.',
+        summary:
+          'Obtained a National Diploma (ND) in Business Education from Kogi State Polytechnic.',
       },
       {
         order: '06',
@@ -356,26 +432,9 @@ export const portfolioData: PortfolioData = {
   gallery: {
     heading: 'Portrait, Hospitality & Lifestyle Gallery',
     intro:
-      'Authentic moments capturing Ifa Olokun’s heritage, spiritual leadership, hospitality cuisine, relaxation lounge presence, and travels.',
+      'Filter by theme and click any photograph to explore the full frame with keyboard and arrow navigation.',
+    // Fresh photos not repeated immediately above the fold appear first
     items: [
-      {
-        id: 'waterfront-portrait',
-        src: '/assets/aistudio/103458c1-a4ea-4571-b1ba-6dd618255dd6_9ad351fd.jpeg',
-        alt: 'Ifa Olokun seated by the waterfront in all-white traditional attire',
-        title: 'Waterfront Heritage Portrait',
-        caption: 'Adeleye Dele Tanimola (Ifa Olokun) grounded in culture, clarity, and composure.',
-        category: 'Spiritual & Heritage',
-        objectPosition: 'object-top',
-      },
-      {
-        id: 'standing-heritage',
-        src: '/assets/aistudio/153945d2-d746-4c62-9e88-03adf3920260_b495f92a.jpeg',
-        alt: 'Ifa Olokun standing in white traditional attire holding staff and beaded whisk',
-        title: 'Presence & Leadership',
-        caption: 'Carrying forward a legacy of peace, humility, and community advocacy.',
-        category: 'Leadership',
-        objectPosition: 'object-top',
-      },
       {
         id: 'royal-blue-agbada',
         src: '/assets/aistudio/579b6f21-4696-47de-9c47-2d7326bb67f7_f0c9f06e.jpeg',
@@ -383,24 +442,7 @@ export const portfolioData: PortfolioData = {
         title: 'Cultural & Spiritual Elegance',
         caption: 'Blending traditional dignity with modern connection across Lokoja and beyond.',
         category: 'Spiritual Leadership',
-        objectPosition: 'object-top',
-      },
-      {
-        id: 'hospitality-platter',
-        src: '/assets/aistudio/47c2d5b3-f01f-44b1-b4b5-04ef169db68f_cf0ff1db.jpeg',
-        alt: 'Grilled spiced fish platter with golden fries and fresh garnish',
-        title: 'Amsterdam Lounge Dining',
-        caption: 'Signature grilled fish and sides served to guests unwinding in style.',
-        category: 'Business & Hospitality',
-        objectPosition: 'object-center',
-      },
-      {
-        id: 'lounge-red',
-        src: '/assets/aistudio/3721ee3e-884d-45d5-b42d-fb1cd96c198c_d18a131b.jpeg',
-        alt: 'Ifa Olokun smiling in a red outfit seated on a leather lounge booth',
-        title: 'Entertainment & Nightlife Host',
-        caption: 'Curating vibrant social experiences as the King of Lifestyle and Nightlife.',
-        category: 'Entertainment & Lifestyle',
+        filterGroup: 'Heritage & Spiritual',
         objectPosition: 'object-top',
       },
       {
@@ -409,7 +451,8 @@ export const portfolioData: PortfolioData = {
         alt: 'Ifa Olokun seated on a tufted cream sofa wearing denim outfit and boots',
         title: 'Relaxation Lounge Moments',
         caption: 'Warm hospitality and contemporary style inside the relaxation hub.',
-        category: 'Lifestyle',
+        category: 'Lounge Lifestyle',
+        filterGroup: 'Hospitality & Lounge',
         objectPosition: 'object-top',
       },
       {
@@ -418,7 +461,8 @@ export const portfolioData: PortfolioData = {
         alt: 'Ifa Olokun on horseback along the coast wearing white jersey and green beaded chain',
         title: 'Coastal Lifestyle & Leisure',
         caption: 'Capturing joy, balance, and freedom beyond a busy entrepreneurial schedule.',
-        category: 'Lifestyle & Travel',
+        category: 'Lifestyle & Leisure',
+        filterGroup: 'Lifestyle & Travel',
         objectPosition: 'object-top',
       },
       {
@@ -428,6 +472,47 @@ export const portfolioData: PortfolioData = {
         title: 'International Travel & Connections',
         caption: 'Expanding networks, inspiration, and opportunities across borders.',
         category: 'Travel & Networking',
+        filterGroup: 'Lifestyle & Travel',
+        objectPosition: 'object-top',
+      },
+      {
+        id: 'waterfront-portrait',
+        src: '/assets/aistudio/103458c1-a4ea-4571-b1ba-6dd618255dd6_9ad351fd.jpeg',
+        alt: 'Ifa Olokun seated by the waterfront in all-white traditional attire',
+        title: 'Waterfront Heritage Portrait',
+        caption: 'Adeleye Dele Tanimola (Ifa Olokun) grounded in culture, clarity, and composure.',
+        category: 'Spiritual & Heritage',
+        filterGroup: 'Heritage & Spiritual',
+        objectPosition: 'object-top',
+      },
+      {
+        id: 'standing-heritage',
+        src: '/assets/aistudio/153945d2-d746-4c62-9e88-03adf3920260_b495f92a.jpeg',
+        alt: 'Ifa Olokun standing in white traditional attire holding staff and beaded whisk',
+        title: 'Presence & Leadership',
+        caption: 'Carrying forward a legacy of peace, humility, and community advocacy.',
+        category: 'Leadership',
+        filterGroup: 'Heritage & Spiritual',
+        objectPosition: 'object-top',
+      },
+      {
+        id: 'hospitality-platter',
+        src: '/assets/aistudio/47c2d5b3-f01f-44b1-b4b5-04ef169db68f_cf0ff1db.jpeg',
+        alt: 'Grilled spiced fish platter with golden fries and fresh garnish',
+        title: 'Amsterdam Lounge Dining',
+        caption: 'Signature grilled fish and sides served to guests unwinding in style.',
+        category: 'Business & Hospitality',
+        filterGroup: 'Hospitality & Lounge',
+        objectPosition: 'object-center',
+      },
+      {
+        id: 'lounge-red',
+        src: '/assets/aistudio/3721ee3e-884d-45d5-b42d-fb1cd96c198c_d18a131b.jpeg',
+        alt: 'Ifa Olokun smiling in a red outfit seated on a leather lounge booth',
+        title: 'Entertainment & Nightlife Host',
+        caption: 'Curating vibrant social experiences as the King of Lifestyle and Nightlife.',
+        category: 'Entertainment & Nightlife',
+        filterGroup: 'Hospitality & Lounge',
         objectPosition: 'object-top',
       },
     ],

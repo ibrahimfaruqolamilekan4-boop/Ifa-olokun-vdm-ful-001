@@ -1,4 +1,5 @@
 import { portfolioData } from '../data/portfolioData';
+import { Reveal } from './Reveal';
 
 export function About() {
   const { biography } = portfolioData;
@@ -6,9 +7,9 @@ export function About() {
   return (
     <section
       id="story"
-      className="border-b border-[#E3DDD0] dark:border-[#1E3328] py-16 sm:py-20 lg:py-24"
+      className="border-b border-[#E3DDD0] dark:border-[#1E3328] bg-[#F3EEE2] dark:bg-[#0E1713] py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <Reveal className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Heading & Inclusive Philosophy Quote */}
           <div className="flex flex-col justify-between gap-8 lg:col-span-5">
@@ -50,7 +51,7 @@ export function About() {
             </div>
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

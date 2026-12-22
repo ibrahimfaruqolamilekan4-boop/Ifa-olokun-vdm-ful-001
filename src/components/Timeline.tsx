@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { portfolioData, type MilestoneEra } from '../data/portfolioData';
+import { Reveal } from './Reveal';
 
 type EraFilter = 'All' | MilestoneEra;
 
@@ -17,9 +18,9 @@ export function Timeline() {
   return (
     <section
       id="timeline"
-      className="border-b border-[#E3DDD0] dark:border-[#1E3328] py-16 sm:py-20 lg:py-24"
+      className="border-b border-[#E3DDD0] dark:border-[#1E3328] bg-[#F3EEE2] dark:bg-[#0E1713] py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <Reveal className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl">
             <p className="font-mono text-xs font-medium text-[#0D5C3E] dark:text-[#3ECF8E]">
@@ -94,7 +95,7 @@ export function Timeline() {
             </article>
           ))}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

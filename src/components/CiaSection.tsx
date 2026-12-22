@@ -1,17 +1,22 @@
 import { useState } from 'react';
-import { Users } from 'lucide-react';
+import { CalendarCheck, Users } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
+import { Reveal } from './Reveal';
 
-export function CiaSection() {
+interface CiaSectionProps {
+  onOpenBooking: (optionId?: string) => void;
+}
+
+export function CiaSection({ onOpenBooking }: CiaSectionProps) {
   const { cia } = portfolioData;
   const [imageFailed, setImageFailed] = useState(false);
 
   return (
     <section
       id="cia"
-      className="border-b border-[#E3DDD0] dark:border-[#1E3328] py-16 sm:py-20 lg:py-24"
+      className="border-b border-[#E3DDD0] dark:border-[#1E3328] bg-[#F3EEE2] dark:bg-[#0E1713] py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <Reveal className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: CIA Overview & Key Interventions */}
           <div className="flex flex-col justify-between lg:col-span-7">
@@ -48,6 +53,17 @@ export function CiaSection() {
                 </div>
               ))}
             </div>
+
+            <div className="mt-6">
+              <button
+                type="button"
+                onClick={() => onOpenBooking('cia-partnership')}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0D5C3E] dark:bg-[#3ECF8E] px-5 py-2.5 text-sm font-semibold text-[#FFFDF8] dark:text-[#0A110E] whitespace-nowrap transition-colors hover:bg-[#09452E] dark:hover:bg-[#5AD9A1]"
+              >
+                <CalendarCheck className="h-4 w-4" />
+                <span>Partner With CIA</span>
+              </button>
+            </div>
           </div>
 
           {/* Right Column: CIA Image */}
@@ -82,7 +98,7 @@ export function CiaSection() {
             </div>
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
