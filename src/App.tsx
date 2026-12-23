@@ -55,12 +55,18 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#FAF7F0] dark:bg-[#0A110E] text-[#1A2420] dark:text-[#F4F1EA] transition-colors duration-200">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-xl focus:bg-[#0D5C3E] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#FFFDF8] focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#0D5C3E] dark:focus:bg-[#3ECF8E] dark:focus:text-[#0A110E]"
+        >
+          Skip to main content
+        </a>
         <Navbar
           theme={theme}
           onToggleTheme={toggleTheme}
           onOpenBooking={() => openBooking()}
         />
-        <main>
+        <main id="main-content">
           <Hero
             theme={theme}
             onToggleTheme={toggleTheme}

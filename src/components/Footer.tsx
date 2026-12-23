@@ -4,7 +4,7 @@ import { portfolioData } from '../data/portfolioData';
 const FOOTER_LINKS = [
   { label: 'Biography', href: '#story' },
   { label: 'Ventures', href: '#ventures' },
-  { label: 'CIA', href: '#cia' },
+  { label: 'Campus Impact Alliance', href: '#cia' },
   { label: 'Leadership', href: '#leadership' },
   { label: 'Journey', href: '#timeline' },
   { label: 'Gallery', href: '#gallery' },
@@ -23,17 +23,17 @@ export function Footer() {
             <p className="font-display text-lg font-semibold text-[#1A2420] dark:text-[#F4F1EA]">
               {portfolioData.hero.fullName} ({portfolioData.hero.knownAs})
             </p>
-            <p className="mt-1 text-xs sm:text-sm text-[#5F7169] dark:text-[#8FA197]">
+            <p className="mt-1 text-xs sm:text-sm text-[#4F6159] dark:text-[#98AAA0]">
               {footer.tagline}
             </p>
           </div>
 
-          <nav aria-label="Footer Navigation" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <nav aria-label="Footer Navigation" className="flex flex-wrap items-center gap-x-4 gap-y-1">
             {FOOTER_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-xs sm:text-sm font-medium text-[#485952] dark:text-[#B9C4BE] hover:text-[#0D5C3E] dark:hover:text-[#3ECF8E] whitespace-nowrap"
+                className="inline-flex min-h-[44px] items-center rounded-xl px-1 text-xs sm:text-sm font-medium text-[#41524B] dark:text-[#C3CEC8] hover:text-[#0D5C3E] dark:hover:text-[#3ECF8E] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D5C3E] dark:focus-visible:ring-[#3ECF8E]"
               >
                 {link.label}
               </a>
@@ -47,16 +47,16 @@ export function Footer() {
             <p className="font-display text-xl sm:text-2xl md:text-3xl font-semibold tracking-wider text-[#0D5C3E] dark:text-[#3ECF8E]">
               {footer.endingName}
             </p>
-            <p className="mt-1.5 font-mono text-xs text-[#5F7169] dark:text-[#8FA197] tabular-nums">
+            <p className="mt-2 font-mono text-xs text-[#4F6159] dark:text-[#98AAA0] tabular-nums">
               © {year} {portfolioData.hero.fullName} · Management: {portfolioData.contact.managementPhone}
             </p>
           </div>
 
           <a
             href="#top"
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FAF7F0] dark:bg-[#111B16] px-4 py-2 text-xs font-semibold text-[#1A2420] dark:text-[#F4F1EA] whitespace-nowrap shrink-0 transition-colors hover:border-[#0D5C3E] dark:hover:border-[#3ECF8E]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FAF7F0] dark:bg-[#111B16] px-5 py-2.5 text-sm font-semibold text-[#1A2420] dark:text-[#F4F1EA] whitespace-nowrap shrink-0 transition-colors hover:border-[#0D5C3E] dark:hover:border-[#3ECF8E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D5C3E] dark:focus-visible:ring-[#3ECF8E]"
           >
-            <ArrowUp className="h-3.5 w-3.5 text-[#0D5C3E] dark:text-[#3ECF8E]" />
+            <ArrowUp className="h-4 w-4 text-[#0D5C3E] dark:text-[#3ECF8E]" aria-hidden="true" />
             <span>Back to Top</span>
           </a>
         </div>

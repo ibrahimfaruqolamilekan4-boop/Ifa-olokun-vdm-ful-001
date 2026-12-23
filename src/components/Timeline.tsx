@@ -29,13 +29,13 @@ export function Timeline() {
             <h2 className="mt-3 font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#1A2420] dark:text-[#F4F1EA]">
               {timeline.heading}
             </h2>
-            <p className="mt-3 text-base text-[#485952] dark:text-[#B9C4BE]">{timeline.intro}</p>
+            <p className="mt-3 max-w-[65ch] text-base text-[#41524B] dark:text-[#C3CEC8]">{timeline.intro}</p>
           </div>
 
           <div
             role="tablist"
             aria-label="Filter journey milestones"
-            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16] p-1.5"
+            className="flex flex-wrap items-center gap-2 rounded-xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16] p-2"
           >
             {ERA_FILTERS.map((era) => {
               const isActive = selectedEra === era;
@@ -46,10 +46,10 @@ export function Timeline() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setSelectedEra(era)}
-                  className={`min-h-[40px] rounded-lg px-3.5 py-2 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                  className={`min-h-[44px] rounded-xl px-4 py-2 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D5C3E] dark:focus-visible:ring-[#3ECF8E] ${
                     isActive
                       ? 'bg-[#0D5C3E] dark:bg-[#3ECF8E] text-[#FFFDF8] dark:text-[#0A110E]'
-                      : 'text-[#485952] dark:text-[#B9C4BE] hover:text-[#1A2420] dark:hover:text-[#F4F1EA]'
+                      : 'text-[#41524B] dark:text-[#C3CEC8] hover:text-[#1A2420] dark:hover:text-[#F4F1EA]'
                   }`}
                 >
                   {era}
@@ -60,7 +60,7 @@ export function Timeline() {
         </div>
 
         {/* Visual Vertical Spine */}
-        <div className="relative mt-12 space-y-5 before:absolute before:left-5 before:top-3 before:bottom-3 before:w-px before:bg-[#E3DDD0] dark:before:bg-[#1E3328] sm:before:left-6">
+        <div className="relative mt-12 space-y-6 before:absolute before:left-5 before:top-3 before:bottom-3 before:w-px before:bg-[#E3DDD0] dark:before:bg-[#1E3328] sm:before:left-6">
           {milestones.map((item) => (
             <article key={item.order} className="relative pl-14 sm:pl-16">
               <span
@@ -70,16 +70,16 @@ export function Timeline() {
                 {item.order}
               </span>
 
-              <div className="rounded-2xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16] p-5 sm:p-6">
+              <div className="rounded-xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16] p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-                  <div className="flex flex-wrap items-center gap-2 text-[#5F7169] dark:text-[#8FA197]">
+                  <div className="flex flex-wrap items-center gap-2 text-[#4F6159] dark:text-[#98AAA0]">
                     <span className="font-medium text-[#0D5C3E] dark:text-[#3ECF8E]">
                       {item.era}
                     </span>
                     <span aria-hidden="true">·</span>
                     <span>{item.location}</span>
                   </div>
-                  <span className="font-medium text-[#A66E1B] dark:text-[#E5B869] tabular-nums">
+                  <span className="font-medium text-[#8A580F] dark:text-[#E5B869] tabular-nums">
                     {item.period}
                   </span>
                 </div>
@@ -88,7 +88,7 @@ export function Timeline() {
                   {item.title}
                 </h3>
 
-                <p className="mt-2 text-sm sm:text-base leading-relaxed text-[#485952] dark:text-[#B9C4BE]">
+                <p className="mt-2 max-w-[65ch] text-sm sm:text-base leading-relaxed text-[#41524B] dark:text-[#C3CEC8]">
                   {item.summary}
                 </p>
               </div>

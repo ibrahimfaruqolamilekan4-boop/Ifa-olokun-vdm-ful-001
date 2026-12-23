@@ -78,21 +78,21 @@ export function BookingModal({ isOpen, initialOptionId, onClose }: BookingModalP
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16] p-6 sm:p-8 shadow-2xl"
+        className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16] p-6 sm:p-8 shadow-2xl"
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-[#E3DDD0] dark:border-[#1E3328] pb-5">
+        <div className="flex items-start justify-between gap-4 border-b border-[#E3DDD0] dark:border-[#1E3328] pb-6">
           <div>
-            <p className="font-mono text-xs font-medium text-[#A66E1B] dark:text-[#E5B869]">
+            <p className="font-mono text-xs font-medium text-[#8A580F] dark:text-[#E5B869]">
               Management Desk · {contact.managementPhone}
             </p>
-            <h3
+            <h2
               id="booking-modal-title"
-              className="mt-1.5 font-display text-2xl sm:text-3xl font-semibold text-[#1A2420] dark:text-[#F4F1EA]"
+              className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#1A2420] dark:text-[#F4F1EA]"
             >
               Bookings &amp; Reservations
-            </h3>
-            <p className="mt-1 text-sm text-[#485952] dark:text-[#B9C4BE]">
+            </h2>
+            <p className="mt-1 text-sm text-[#41524B] dark:text-[#C3CEC8]">
               Select your inquiry below to send a pre-filled WhatsApp message directly to management.
             </p>
           </div>
@@ -101,9 +101,9 @@ export function BookingModal({ isOpen, initialOptionId, onClose }: BookingModalP
             type="button"
             onClick={onClose}
             aria-label="Close booking dialog"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FAF7F0] dark:bg-[#0A110E] text-[#1A2420] dark:text-[#F4F1EA] hover:border-[#0D5C3E] dark:hover:border-[#3ECF8E]"
+            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FAF7F0] dark:bg-[#0A110E] text-[#1A2420] dark:text-[#F4F1EA] hover:border-[#0D5C3E] dark:hover:border-[#3ECF8E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D5C3E] dark:focus-visible:ring-[#3ECF8E]"
           >
-            <X className="h-5 w-5" />
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -121,7 +121,7 @@ export function BookingModal({ isOpen, initialOptionId, onClose }: BookingModalP
                   type="button"
                   onClick={() => setSelectedId(option.id)}
                   aria-pressed={isSelected}
-                  className={`rounded-xl border px-4 py-3 text-left transition-colors ${
+                  className={`min-h-[44px] rounded-xl border px-4 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D5C3E] dark:focus-visible:ring-[#3ECF8E] ${
                     isSelected
                       ? 'border-[#0D5C3E] dark:border-[#3ECF8E] bg-[#0D5C3E]/8 dark:bg-[#3ECF8E]/12'
                       : 'border-[#E3DDD0] dark:border-[#1E3328] bg-[#FAF7F0] dark:bg-[#0A110E] hover:border-[#0D5C3E]/50 dark:hover:border-[#3ECF8E]/50'
@@ -136,7 +136,7 @@ export function BookingModal({ isOpen, initialOptionId, onClose }: BookingModalP
                   >
                     {option.label}
                   </p>
-                  <p className="mt-0.5 text-xs text-[#5F7169] dark:text-[#8FA197] leading-snug">
+                  <p className="mt-0.5 text-xs text-[#4F6159] dark:text-[#98AAA0] leading-snug">
                     {option.description}
                   </p>
                 </button>
@@ -150,24 +150,25 @@ export function BookingModal({ isOpen, initialOptionId, onClose }: BookingModalP
           <div>
             <label
               htmlFor="booking-name"
-              className="block text-xs font-medium text-[#485952] dark:text-[#B9C4BE]"
+              className="block text-xs font-medium text-[#41524B] dark:text-[#C3CEC8]"
             >
               Your Name (optional)
             </label>
             <input
               id="booking-name"
               type="text"
+              autoComplete="name"
               value={guestName}
               onChange={(e) => setGuestName(e.target.value)}
               placeholder="e.g. Tunde Adebayo"
-              className="mt-1.5 w-full rounded-lg border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FAF7F0] dark:bg-[#0A110E] px-3.5 py-2.5 text-sm text-[#1A2420] dark:text-[#F4F1EA] placeholder:text-[#5F7169] dark:placeholder:text-[#8FA197] focus:border-[#0D5C3E] dark:focus:border-[#3ECF8E] focus:outline-none"
+              className="mt-2 min-h-[44px] w-full rounded-xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FAF7F0] dark:bg-[#0A110E] px-4 py-2.5 text-sm text-[#1A2420] dark:text-[#F4F1EA] placeholder:text-[#4F6159] dark:placeholder:text-[#98AAA0] focus:border-[#0D5C3E] dark:focus:border-[#3ECF8E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D5C3E] dark:focus-visible:ring-[#3ECF8E]"
             />
           </div>
 
           <div>
             <label
               htmlFor="booking-date"
-              className="block text-xs font-medium text-[#485952] dark:text-[#B9C4BE]"
+              className="block text-xs font-medium text-[#41524B] dark:text-[#C3CEC8]"
             >
               Preferred Date (optional)
             </label>
@@ -177,7 +178,7 @@ export function BookingModal({ isOpen, initialOptionId, onClose }: BookingModalP
               value={preferredDate}
               onChange={(e) => setPreferredDate(e.target.value)}
               placeholder="e.g. Friday evening / Dec 28"
-              className="mt-1.5 w-full rounded-lg border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FAF7F0] dark:bg-[#0A110E] px-3.5 py-2.5 text-sm text-[#1A2420] dark:text-[#F4F1EA] placeholder:text-[#5F7169] dark:placeholder:text-[#8FA197] focus:border-[#0D5C3E] dark:focus:border-[#3ECF8E] focus:outline-none"
+              className="mt-2 min-h-[44px] w-full rounded-xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FAF7F0] dark:bg-[#0A110E] px-4 py-2.5 text-sm text-[#1A2420] dark:text-[#F4F1EA] placeholder:text-[#4F6159] dark:placeholder:text-[#98AAA0] focus:border-[#0D5C3E] dark:focus:border-[#3ECF8E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D5C3E] dark:focus-visible:ring-[#3ECF8E]"
             />
           </div>
         </div>
@@ -185,7 +186,7 @@ export function BookingModal({ isOpen, initialOptionId, onClose }: BookingModalP
         <div className="mt-4">
           <label
             htmlFor="booking-notes"
-            className="block text-xs font-medium text-[#485952] dark:text-[#B9C4BE]"
+            className="block text-xs font-medium text-[#41524B] dark:text-[#C3CEC8]"
           >
             Additional Notes (optional)
           </label>
@@ -195,34 +196,34 @@ export function BookingModal({ isOpen, initialOptionId, onClose }: BookingModalP
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Number of guests, event location, or partnership brief..."
-            className="mt-1.5 w-full rounded-lg border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FAF7F0] dark:bg-[#0A110E] px-3.5 py-2.5 text-sm text-[#1A2420] dark:text-[#F4F1EA] placeholder:text-[#5F7169] dark:placeholder:text-[#8FA197] focus:border-[#0D5C3E] dark:focus:border-[#3ECF8E] focus:outline-none"
+            className="mt-2 w-full rounded-xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FAF7F0] dark:bg-[#0A110E] px-4 py-3 text-sm text-[#1A2420] dark:text-[#F4F1EA] placeholder:text-[#4F6159] dark:placeholder:text-[#98AAA0] focus:border-[#0D5C3E] dark:focus:border-[#3ECF8E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D5C3E] dark:focus-visible:ring-[#3ECF8E]"
           />
         </div>
 
         {/* Actions */}
-        <div className="mt-6 flex flex-col gap-3 border-t border-[#E3DDD0] dark:border-[#1E3328] pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-3 border-t border-[#E3DDD0] dark:border-[#1E3328] pt-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-2">
             <a
               href={`tel:${contact.managementPhone}`}
-              className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FAF7F0] dark:bg-[#0A110E] px-4 py-2 text-xs sm:text-sm font-medium text-[#1A2420] dark:text-[#F4F1EA] hover:border-[#0D5C3E] dark:hover:border-[#3ECF8E]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FAF7F0] dark:bg-[#0A110E] px-4 py-2 text-xs sm:text-sm font-medium text-[#1A2420] dark:text-[#F4F1EA] hover:border-[#0D5C3E] dark:hover:border-[#3ECF8E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D5C3E] dark:focus-visible:ring-[#3ECF8E]"
             >
-              <Phone className="h-4 w-4 text-[#0D5C3E] dark:text-[#3ECF8E]" />
+              <Phone className="h-4 w-4 text-[#0D5C3E] dark:text-[#3ECF8E]" aria-hidden="true" />
               <span className="tabular-nums">Call {contact.managementPhone}</span>
             </a>
 
             <button
               type="button"
               onClick={handleCopyNumber}
-              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-[#E3DDD0] dark:border-[#1E3328] bg-transparent px-3.5 py-2 text-xs font-medium text-[#485952] dark:text-[#B9C4BE] hover:border-[#0D5C3E] dark:hover:border-[#3ECF8E]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E3DDD0] dark:border-[#1E3328] bg-transparent px-4 py-2 text-xs font-medium text-[#41524B] dark:text-[#C3CEC8] hover:border-[#0D5C3E] dark:hover:border-[#3ECF8E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D5C3E] dark:focus-visible:ring-[#3ECF8E]"
             >
               {copied ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-[#0D5C3E] dark:text-[#3ECF8E]" />
+                  <Check className="h-3.5 w-3.5 text-[#0D5C3E] dark:text-[#3ECF8E]" aria-hidden="true" />
                   <span>Copied</span>
                 </>
               ) : (
                 <>
-                  <Copy className="h-3.5 w-3.5" />
+                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Copy</span>
                 </>
               )}
@@ -233,9 +234,9 @@ export function BookingModal({ isOpen, initialOptionId, onClose }: BookingModalP
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#0D5C3E] dark:bg-[#3ECF8E] px-5 py-2.5 text-sm font-semibold text-[#FFFDF8] dark:text-[#0A110E] whitespace-nowrap shrink-0 transition-colors hover:bg-[#09452E] dark:hover:bg-[#5AD9A1]"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#0D5C3E] dark:bg-[#3ECF8E] px-6 py-2.5 text-sm font-semibold text-[#FFFDF8] dark:text-[#0A110E] whitespace-nowrap shrink-0 transition-colors hover:bg-[#09452E] dark:hover:bg-[#5AD9A1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0D5C3E] dark:focus-visible:ring-[#3ECF8E]"
           >
-            <MessageCircle className="h-4 w-4" />
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
             <span>Send on WhatsApp</span>
           </a>
         </div>

@@ -24,7 +24,7 @@ export function LeadershipSection() {
           <h2 className="mt-3 font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#1A2420] dark:text-[#F4F1EA]">
             {leadership.heading}
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-[#485952] dark:text-[#B9C4BE]">
+          <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-[#41524B] dark:text-[#C3CEC8]">
             {leadership.intro}
           </p>
         </div>
@@ -35,23 +35,23 @@ export function LeadershipSection() {
             return (
               <article
                 key={pillar.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16] p-6 sm:p-7"
+                className="flex flex-col justify-between rounded-xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16] p-6"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FAF7F0] dark:bg-[#0A110E] text-[#0D5C3E] dark:text-[#3ECF8E]">
-                      <Icon className="h-5 w-5" />
+                      <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <span className="font-mono text-xs font-semibold text-[#A66E1B] dark:text-[#E5B869]">
+                    <span className="font-mono text-xs font-semibold text-[#8A580F] dark:text-[#E5B869]">
                       {pillar.statLabel}
                     </span>
                   </div>
 
-                  <h3 className="mt-5 font-display text-2xl font-semibold text-[#1A2420] dark:text-[#F4F1EA]">
+                  <h3 className="mt-6 font-display text-2xl font-semibold text-[#1A2420] dark:text-[#F4F1EA]">
                     {pillar.title}
                   </h3>
 
-                  <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#485952] dark:text-[#B9C4BE]">
+                  <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#41524B] dark:text-[#C3CEC8]">
                     {pillar.description}
                   </p>
                 </div>
@@ -61,26 +61,27 @@ export function LeadershipSection() {
         </div>
 
         {/* Visual Proof: Official Appointments & Justice Advocacy */}
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
           {leadership.proofPhotos.map((photo) => (
             <figure
               key={photo.id}
-              className="group overflow-hidden rounded-2xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16]"
+              className="group overflow-hidden rounded-xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16]"
             >
               <div className="aspect-[3/4] w-full overflow-hidden border-b border-[#E3DDD0] dark:border-[#1E3328] bg-[#FAF7F0] dark:bg-[#0A110E]">
                 <img
                   src={photo.src}
                   alt={photo.alt}
                   loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                 />
               </div>
-              <figcaption className="p-4 sm:p-5">
-                <p className="font-mono text-xs font-semibold text-[#A66E1B] dark:text-[#E5B869]">
+              <figcaption className="p-4 sm:p-6">
+                <p className="font-mono text-xs font-semibold text-[#8A580F] dark:text-[#E5B869]">
                   {photo.label}
                 </p>
-                <p className="mt-1 text-sm leading-relaxed text-[#485952] dark:text-[#B9C4BE]">
+                <p className="mt-1 text-sm leading-relaxed text-[#41524B] dark:text-[#C3CEC8]">
                   {photo.caption}
                 </p>
               </figcaption>

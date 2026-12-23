@@ -81,7 +81,7 @@ export function GallerySection() {
             <h2 className="mt-3 font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#1A2420] dark:text-[#F4F1EA]">
               {gallery.heading}
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#485952] dark:text-[#B9C4BE]">
+            <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-[#41524B] dark:text-[#C3CEC8]">
               {gallery.intro}
             </p>
           </div>
@@ -90,7 +90,7 @@ export function GallerySection() {
           <div
             role="tablist"
             aria-label="Filter gallery photos by theme"
-            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16] p-1.5"
+            className="flex flex-wrap items-center gap-2 rounded-xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16] p-2"
           >
             {GALLERY_FILTERS.map((filter) => {
               const isActive = selectedFilter === filter;
@@ -101,10 +101,10 @@ export function GallerySection() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => handleFilterChange(filter)}
-                  className={`min-h-[40px] rounded-lg px-3.5 py-2 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                  className={`min-h-[44px] rounded-xl px-4 py-2 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D5C3E] dark:focus-visible:ring-[#3ECF8E] ${
                     isActive
                       ? 'bg-[#0D5C3E] dark:bg-[#3ECF8E] text-[#FFFDF8] dark:text-[#0A110E]'
-                      : 'text-[#485952] dark:text-[#B9C4BE] hover:text-[#1A2420] dark:hover:text-[#F4F1EA]'
+                      : 'text-[#41524B] dark:text-[#C3CEC8] hover:text-[#1A2420] dark:hover:text-[#F4F1EA]'
                   }`}
                 >
                   {filter}
@@ -114,11 +114,11 @@ export function GallerySection() {
           </div>
         </div>
 
-        <div className="mt-8 flex items-center justify-between border-t border-[#E3DDD0] dark:border-[#1E3328] pt-5">
-          <p className="font-mono text-xs text-[#5F7169] dark:text-[#8FA197] tabular-nums">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-[#E3DDD0] dark:border-[#1E3328] pt-6">
+          <p className="font-mono text-xs text-[#4F6159] dark:text-[#98AAA0] tabular-nums">
             Showing {visibleItems.length} of {gallery.items.length} photographs
           </p>
-          <p className="font-mono text-xs text-[#A66E1B] dark:text-[#E5B869]">
+          <p className="font-mono text-xs text-[#8A580F] dark:text-[#E5B869]">
             Tap any photo to zoom
           </p>
         </div>
@@ -129,7 +129,7 @@ export function GallerySection() {
             return (
               <article
                 key={item.id}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16]"
+                className="group flex flex-col overflow-hidden rounded-xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16]"
               >
                 <button
                   type="button"
@@ -143,6 +143,7 @@ export function GallerySection() {
                         src={item.src}
                         alt={item.alt}
                         loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         onError={() =>
                           setFailedImages((prev) => ({ ...prev, [item.id]: true }))
@@ -151,7 +152,7 @@ export function GallerySection() {
                       />
                     ) : (
                       <div className="flex h-full w-full flex-col items-center justify-center p-8 text-center">
-                        <Camera className="h-9 w-9 text-[#0D5C3E] dark:text-[#3ECF8E]" />
+                        <Camera className="h-9 w-9 text-[#0D5C3E] dark:text-[#3ECF8E]" aria-hidden="true" />
                         <p className="mt-3 font-display text-lg font-semibold text-[#1A2420] dark:text-[#F4F1EA]">
                           {item.title}
                         </p>
@@ -161,7 +162,7 @@ export function GallerySection() {
                     {hasImage && (
                       <span
                         aria-hidden="true"
-                        className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#0A110E]/70 text-[#F4F1EA] opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+                        className="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#0A110E]/75 text-[#F4F1EA] opacity-0 transition-opacity duration-150 group-hover:opacity-100"
                       >
                         <Expand className="h-4 w-4" />
                       </span>
@@ -173,11 +174,11 @@ export function GallerySection() {
                       {item.category}
                     </p>
 
-                    <h3 className="mt-1.5 font-display text-lg font-semibold leading-snug text-[#1A2420] dark:text-[#F4F1EA]">
+                    <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-[#1A2420] dark:text-[#F4F1EA]">
                       {item.title}
                     </h3>
 
-                    <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#485952] dark:text-[#B9C4BE]">
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#41524B] dark:text-[#C3CEC8]">
                       {item.caption}
                     </p>
                   </div>
@@ -195,38 +196,38 @@ export function GallerySection() {
           aria-modal="true"
           aria-labelledby="gallery-modal-title"
           onClick={() => setActiveIndex(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A110E]/90 p-4 sm:p-6 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A110E]/92 p-4 sm:p-6 backdrop-blur-sm"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16] shadow-2xl"
+            className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16] shadow-2xl"
           >
             <div className="flex items-center justify-between gap-4 border-b border-[#E3DDD0] dark:border-[#1E3328] px-6 py-4">
               <div>
                 <div className="flex items-center gap-2 font-mono text-xs text-[#0D5C3E] dark:text-[#3ECF8E]">
                   <span>{activeItem.category}</span>
-                  <span aria-hidden="true" className="text-[#5F7169] dark:text-[#8FA197]">
+                  <span aria-hidden="true" className="text-[#4F6159] dark:text-[#98AAA0]">
                     ·
                   </span>
-                  <span className="tabular-nums text-[#A66E1B] dark:text-[#E5B869]">
+                  <span className="tabular-nums text-[#8A580F] dark:text-[#E5B869]">
                     {activeIndex + 1} / {visibleItems.length}
                   </span>
                 </div>
-                <h3
+                <h2
                   id="gallery-modal-title"
                   className="mt-1 font-display text-xl font-semibold text-[#1A2420] dark:text-[#F4F1EA]"
                 >
                   {activeItem.title}
-                </h3>
+                </h2>
               </div>
 
               <button
                 type="button"
                 onClick={() => setActiveIndex(null)}
                 aria-label="Close photo preview"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E3DDD0] dark:border-[#1E3328] text-[#1A2420] dark:text-[#F4F1EA] hover:border-[#0D5C3E] dark:hover:border-[#3ECF8E]"
+                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-[#E3DDD0] dark:border-[#1E3328] text-[#1A2420] dark:text-[#F4F1EA] hover:border-[#0D5C3E] dark:hover:border-[#3ECF8E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D5C3E] dark:focus-visible:ring-[#3ECF8E]"
               >
-                <X className="h-5 w-5" />
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
@@ -235,6 +236,7 @@ export function GallerySection() {
                 <img
                   src={activeItem.src}
                   alt={activeItem.alt}
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="max-h-[65vh] w-auto object-contain"
                 />
@@ -246,24 +248,24 @@ export function GallerySection() {
                     type="button"
                     onClick={goPrev}
                     aria-label="Previous photo"
-                    className="absolute left-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#0A110E]/75 text-[#F4F1EA] border border-[#F4F1EA]/20 hover:bg-[#0D5C3E] transition-colors"
+                    className="absolute left-3 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-[#0A110E]/80 text-[#F4F1EA] border border-[#F4F1EA]/25 hover:bg-[#0D5C3E] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3ECF8E]"
                   >
-                    <ChevronLeft className="h-5 w-5" />
+                    <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
                     onClick={goNext}
                     aria-label="Next photo"
-                    className="absolute right-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#0A110E]/75 text-[#F4F1EA] border border-[#F4F1EA]/20 hover:bg-[#0D5C3E] transition-colors"
+                    className="absolute right-3 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-[#0A110E]/80 text-[#F4F1EA] border border-[#F4F1EA]/25 hover:bg-[#0D5C3E] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3ECF8E]"
                   >
-                    <ChevronRight className="h-5 w-5" />
+                    <ChevronRight className="h-5 w-5" aria-hidden="true" />
                   </button>
                 </>
               )}
             </div>
 
-            <div className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-              <p className="text-sm leading-relaxed text-[#485952] dark:text-[#B9C4BE]">
+            <div className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm leading-relaxed text-[#41524B] dark:text-[#C3CEC8]">
                 {activeItem.caption}
               </p>
               {visibleItems.length > 1 && (
@@ -271,14 +273,14 @@ export function GallerySection() {
                   <button
                     type="button"
                     onClick={goPrev}
-                    className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-[#E3DDD0] dark:border-[#1E3328] px-3 text-xs font-medium text-[#1A2420] dark:text-[#F4F1EA] hover:border-[#0D5C3E] dark:hover:border-[#3ECF8E]"
+                    className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[#E3DDD0] dark:border-[#1E3328] px-4 text-sm font-medium text-[#1A2420] dark:text-[#F4F1EA] hover:border-[#0D5C3E] dark:hover:border-[#3ECF8E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D5C3E] dark:focus-visible:ring-[#3ECF8E]"
                   >
                     Prev
                   </button>
                   <button
                     type="button"
                     onClick={goNext}
-                    className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-[#E3DDD0] dark:border-[#1E3328] px-3 text-xs font-medium text-[#1A2420] dark:text-[#F4F1EA] hover:border-[#0D5C3E] dark:hover:border-[#3ECF8E]"
+                    className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[#E3DDD0] dark:border-[#1E3328] px-4 text-sm font-medium text-[#1A2420] dark:text-[#F4F1EA] hover:border-[#0D5C3E] dark:hover:border-[#3ECF8E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D5C3E] dark:focus-visible:ring-[#3ECF8E]"
                   >
                     Next
                   </button>

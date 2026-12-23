@@ -255,8 +255,10 @@ export const portfolioData: PortfolioData = {
     imageAlt: 'Ifa Olokun seated on a dark tufted armchair in white traditional attire and gold cap beneath the framed IFA OLOKUN plaque and recognition certificates',
     imageCaption: 'IFA OLOKUN · Spiritual Leadership & Community Recognition',
     paragraphs: [
-      'Born into the family of the late Mr. and Mrs. Adeleye, Olokun learned the value of responsibility and perseverance early in life. After losing his father in the year 2000 at a very young age, he grew up grounded in self-reliance and grit. The passing of his mother in 2020 further strengthened his resolve, reinforcing his belief that lasting success comes only through hard work, determination, and faith.',
-      'He began his formal education at Hope Foundation Nursery and Primary School, Ugbe Akoko, before proceeding to Lennon Jubilee High School, Ikare Akoko for his secondary education. He later obtained a National Diploma (ND) in Business Education from Kogi State Polytechnic. Currently running his BSc programme in Business Education at Federal University Lokoja.',
+      'Born into the family of the late Mr. and Mrs. Adeleye, Olokun learned the value of responsibility and perseverance early in life.',
+      'After losing his father in the year 2000 at a very young age, he grew up grounded in self-reliance and grit. The passing of his mother in 2020 further strengthened his resolve, reinforcing his belief that lasting success comes only through hard work, determination, and faith.',
+      'He began his formal education at Hope Foundation Nursery and Primary School, Ugbe Akoko, before proceeding to Lennon Jubilee High School, Ikare Akoko for his secondary education.',
+      'He later obtained a National Diploma (ND) in Business Education from Kogi State Polytechnic. Currently running his BSc programme in Business Education at Federal University Lokoja.',
     ],
     spiritualityTitle: 'Spirituality & Personal Philosophy',
     spiritualityParagraph:
@@ -759,6 +761,7 @@ export const portfolioData: PortfolioData = {
     heading: 'Connect With Adeleye Dele Tanimola',
     subheading:
       'For bookings and reservations, you can contact his management on 08132950090. Reach out also for hospitality inquiries, Olokun Mass Carnival partnerships, CIA humanitarian support, or student advocacy.',
+    // TODO: Replace placeholder email with client's official email address
     emailPlaceholder: 'contact@ifaolokun.com',
     phonePlaceholder: '08132950090',
     managementPhone: '08132950090',
@@ -772,16 +775,19 @@ export const portfolioData: PortfolioData = {
         urlPlaceholder: 'https://wa.me/2348132950090',
       },
       {
+        // TODO: Replace handle and URL with live Instagram profile link
         platform: 'Instagram',
         handlePlaceholder: '@ifaolokun',
         urlPlaceholder: '#contact',
       },
       {
+        // TODO: Replace handle and URL with live X (Twitter) profile link
         platform: 'X (Twitter)',
         handlePlaceholder: '@vdm_of_ful_001',
         urlPlaceholder: '#contact',
       },
       {
+        // TODO: Replace handle and URL with live Facebook profile link
         platform: 'Facebook',
         handlePlaceholder: 'Adeleye Dele Tanimola (Ifa Olokun)',
         urlPlaceholder: '#contact',
