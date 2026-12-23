@@ -166,18 +166,8 @@ export function Contact({ onOpenBooking }: ContactProps) {
             {contact.socials.map((social) => {
               const isExternal = social.urlPlaceholder.startsWith('http');
               const isWhatsapp = social.platform.toLowerCase().includes('whatsapp');
-              return (
-                <a
-                  key={social.platform}
-                  href={social.urlPlaceholder}
-                  target={isExternal ? '_blank' : undefined}
-                  rel={isExternal ? 'noopener noreferrer' : undefined}
-                  className={`flex min-h-[64px] items-center justify-between rounded-xl border px-5 py-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D5C3E] dark:focus-visible:ring-[#3ECF8E] ${
-                    isWhatsapp
-                      ? 'border-[#0D5C3E] dark:border-[#3ECF8E] bg-[#0D5C3E]/8 dark:bg-[#3ECF8E]/12 hover:bg-[#0D5C3E]/14 dark:hover:bg-[#3ECF8E]/18'
-                      : 'border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16] hover:border-[#0D5C3E] dark:hover:border-[#3ECF8E]'
-                  }`}
-                >
+              const content = (
+                <>
                   <div>
                     <p className="text-sm font-semibold text-[#1A2420] dark:text-[#F4F1EA]">
                       {social.platform}
@@ -186,7 +176,36 @@ export function Contact({ onOpenBooking }: ContactProps) {
                       {social.handlePlaceholder}
                     </p>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 text-[#0D5C3E] dark:text-[#3ECF8E]" aria-hidden="true" />
+                  {isExternal && (
+                    <ArrowUpRight className="h-4 w-4 text-[#0D5C3E] dark:text-[#3ECF8E]" aria-hidden="true" />
+                  )}
+                </>
+              );
+
+              if (!isExternal) {
+                return (
+                  <div
+                    key={social.platform}
+                    className="flex min-h-[64px] items-center justify-between rounded-xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16] px-5 py-4"
+                  >
+                    {content}
+                  </div>
+                );
+              }
+
+              return (
+                <a
+                  key={social.platform}
+                  href={social.urlPlaceholder}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`flex min-h-[64px] items-center justify-between rounded-xl border px-5 py-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D5C3E] dark:focus-visible:ring-[#3ECF8E] ${
+                    isWhatsapp
+                      ? 'border-[#0D5C3E] dark:border-[#3ECF8E] bg-[#0D5C3E]/8 dark:bg-[#3ECF8E]/12 hover:bg-[#0D5C3E]/14 dark:hover:bg-[#3ECF8E]/18'
+                      : 'border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16] hover:border-[#0D5C3E] dark:hover:border-[#3ECF8E]'
+                  }`}
+                >
+                  {content}
                 </a>
               );
             })}

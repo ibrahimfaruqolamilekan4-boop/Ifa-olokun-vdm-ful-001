@@ -36,7 +36,7 @@ export function Navbar({ theme, onToggleTheme, onOpenBooking }: NavbarProps) {
           setActiveId(visible[0].target.id);
         }
       },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0, 0.1, 0.25] }
     );
 
     elements.forEach((el) => observer.observe(el));

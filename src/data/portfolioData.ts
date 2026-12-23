@@ -761,8 +761,7 @@ export const portfolioData: PortfolioData = {
     heading: 'Connect With Adeleye Dele Tanimola',
     subheading:
       'For bookings and reservations, you can contact his management on 08132950090. Reach out also for hospitality inquiries, Olokun Mass Carnival partnerships, CIA humanitarian support, or student advocacy.',
-    // TODO: Replace placeholder email with client's official email address
-    emailPlaceholder: 'contact@ifaolokun.com',
+    emailPlaceholder: 'adeleyed08@gmail.com',
     phonePlaceholder: '08132950090',
     managementPhone: '08132950090',
     managementWhatsapp: 'https://wa.me/2348132950090',
@@ -775,6 +774,17 @@ export const portfolioData: PortfolioData = {
         urlPlaceholder: 'https://wa.me/2348132950090',
       },
       {
+        platform: 'TikTok',
+        handlePlaceholder: '@ifaolokun10',
+        urlPlaceholder: 'https://www.tiktok.com/@ifaolokun10',
+      },
+      {
+        // TODO: Add exact Facebook profile URL when provided
+        platform: 'Facebook',
+        handlePlaceholder: 'Dele Adeleye',
+        urlPlaceholder: '#contact',
+      },
+      {
         // TODO: Replace handle and URL with live Instagram profile link
         platform: 'Instagram',
         handlePlaceholder: '@ifaolokun',
@@ -784,12 +794,6 @@ export const portfolioData: PortfolioData = {
         // TODO: Replace handle and URL with live X (Twitter) profile link
         platform: 'X (Twitter)',
         handlePlaceholder: '@vdm_of_ful_001',
-        urlPlaceholder: '#contact',
-      },
-      {
-        // TODO: Replace handle and URL with live Facebook profile link
-        platform: 'Facebook',
-        handlePlaceholder: 'Adeleye Dele Tanimola (Ifa Olokun)',
         urlPlaceholder: '#contact',
       },
     ],
