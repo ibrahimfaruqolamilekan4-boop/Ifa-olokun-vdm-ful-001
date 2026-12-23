@@ -137,11 +137,11 @@ export function Hero({ theme, onToggleTheme, onOpenBooking }: HeroProps) {
               </div>
             </div>
 
-            {/* 3 Signature Portrait Switcher Controls */}
+            {/* Signature Portrait Switcher Controls */}
             <div
               role="group"
               aria-label="Switch featured portrait"
-              className="grid grid-cols-3 gap-2 rounded-xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16] p-1.5"
+              className="grid grid-cols-2 gap-1.5 rounded-xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16] p-1.5 sm:grid-cols-4"
             >
               {hero.portraits.map((portrait, idx) => {
                 const isSelected = idx === activeIndex;

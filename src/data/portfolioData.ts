@@ -1,6 +1,7 @@
 export type MilestoneEra = 'Early Roots' | 'Education' | 'Ventures & Impact';
 
 export type GalleryFilterGroup =
+  | 'Campus & Leadership'
   | 'Heritage & Spiritual'
   | 'Hospitality & Lounge'
   | 'Lifestyle & Travel';
@@ -40,6 +41,14 @@ export interface LeadershipPillar {
   title: string;
   statLabel: string;
   description: string;
+}
+
+export interface LeadershipPhotoProof {
+  id: string;
+  src: string;
+  alt: string;
+  label: string;
+  caption: string;
 }
 
 export interface GalleryItem {
@@ -85,6 +94,9 @@ export interface PortfolioData {
   biography: {
     heading: string;
     sectionLabel: string;
+    imageSrc: string;
+    imageAlt: string;
+    imageCaption: string;
     paragraphs: string[];
     spiritualityTitle: string;
     spiritualityParagraph: string;
@@ -104,6 +116,7 @@ export interface PortfolioData {
     intro: string;
     imageSrc: string;
     imageAlt: string;
+    imageCaption: string;
     interventions: {
       order: string;
       title: string;
@@ -115,6 +128,7 @@ export interface PortfolioData {
     heading: string;
     intro: string;
     pillars: LeadershipPillar[];
+    proofPhotos: LeadershipPhotoProof[];
   };
   timeline: {
     heading: string;
@@ -190,11 +204,18 @@ export const portfolioData: PortfolioData = {
         caption: 'Adeleye Dele Tanimola · Waterfront Heritage Portrait',
       },
       {
-        id: 'blue-agbada',
-        src: '/assets/aistudio/579b6f21-4696-47de-9c47-2d7326bb67f7_f0c9f06e.jpeg',
-        alt: 'Ifa Olokun in royal blue floral agbada with beaded white cap and staff',
+        id: 'faculty-emerald',
+        src: '/assets/aistudio/59d5cce5-bd0e-4915-a331-813ab85c9a7d_e0d84ff1.jpeg',
+        alt: 'Ifa Olokun wearing emerald green traditional attire and matching velvet cap with beaded IFA pendant outside the Faculty of Education',
+        label: 'Campus',
+        caption: 'Faculty of Education · Federal University Lokoja',
+      },
+      {
+        id: 'sanctuary-ifa',
+        src: '/assets/aistudio/b5230db2-b7c9-4cef-bc90-4f3ef9902b7f_191beec3.jpeg',
+        alt: 'Ifa Olokun seated in white traditional attire beneath the framed IFA OLOKUN plaque and recognition certificates',
         label: 'Spiritual',
-        caption: 'Spiritual Leader & Cultural Presence · Lokoja',
+        caption: 'IFA OLOKUN Sanctuary · Culture, Peace & Service',
       },
       {
         id: 'lounge-host',
@@ -230,6 +251,9 @@ export const portfolioData: PortfolioData = {
   biography: {
     sectionLabel: 'Early Life, Background & Education',
     heading: 'Built on Resilience, Faith, and Responsibility',
+    imageSrc: '/assets/aistudio/b5230db2-b7c9-4cef-bc90-4f3ef9902b7f_191beec3.jpeg',
+    imageAlt: 'Ifa Olokun seated on a dark tufted armchair in white traditional attire and gold cap beneath the framed IFA OLOKUN plaque and recognition certificates',
+    imageCaption: 'IFA OLOKUN · Spiritual Leadership & Community Recognition',
     paragraphs: [
       'Born into the family of the late Mr. and Mrs. Adeleye, Olokun learned the value of responsibility and perseverance early in life. After losing his father in the year 2000 at a very young age, he grew up grounded in self-reliance and grit. The passing of his mother in 2020 further strengthened his resolve, reinforcing his belief that lasting success comes only through hard work, determination, and faith.',
       'He began his formal education at Hope Foundation Nursery and Primary School, Ugbe Akoko, before proceeding to Lennon Jubilee High School, Ikare Akoko for his secondary education. He later obtained a National Diploma (ND) in Business Education from Kogi State Polytechnic. Currently running his BSc programme in Business Education at Federal University Lokoja.',
@@ -289,9 +313,10 @@ export const portfolioData: PortfolioData = {
     subtitle: 'Founded by Adeleye Dele Tanimola (Ifa Olokun)',
     intro:
       'At the core of Ifa Olokun’s mission is a steadfast dedication to humanitarian service. He founded the Campus Impact Alliance (CIA), a nonprofit easing the daily burdens faced by students on campus and extending outreach to pupils across primary and secondary schools.',
-    imageSrc: '/assets/aistudio/153945d2-d746-4c62-9e88-03adf3920260_b495f92a.jpeg',
+    imageSrc: '/assets/aistudio/38e611e4-d273-4d35-ab78-1780b94b345b_16c6b4c7.jpeg',
     imageAlt:
-      'Adeleye Dele Tanimola (Ifa Olokun) standing outdoors in white traditional attire with staff',
+      'Adeleye Dele Tanimola (Ifa Olokun) receiving an official NUESA Federal University Lokoja Letter of Appointment as Special Adviser on Special Duties and Welfare',
+    imageCaption: 'Official NUESA Appointment · Special Duties & Student Welfare',
     interventions: [
       {
         order: '01',
@@ -339,6 +364,29 @@ export const portfolioData: PortfolioData = {
         statLabel: 'Civic Bridge-Builder',
         description:
           'Mediates disputes between communities, interfaces between security agencies and students, secures the release and bail of detained students, and stands firmly against student harassment.',
+      },
+    ],
+    proofPhotos: [
+      {
+        id: 'nuesa-group-appointment',
+        src: '/assets/aistudio/663a560b-d25f-4a1b-98bd-3d02da061a05_fa7f92e0.jpeg',
+        alt: 'Ifa Olokun presenting an official NUESA Federal University Lokoja Letter of Appointment alongside two student leaders',
+        label: 'Official Appointment',
+        caption: 'NUESA Federal University Lokoja · Special Duties & Welfare Mandate',
+      },
+      {
+        id: 'faculty-of-law-justice',
+        src: '/assets/aistudio/94287b6e-85e2-4f89-97cc-5e74bdc0dbc1_62ec885b.jpeg',
+        alt: 'Adeleye Dele Tanimola smiling in white shirt and red tie standing beneath the Lady Justice statue at the Faculty of Law',
+        label: 'Standing for Justice',
+        caption: 'Faculty of Law · Anti-Harassment & Student Rights Advocacy',
+      },
+      {
+        id: 'law-executive-presence',
+        src: '/assets/aistudio/37fe61ea-8cfb-4a6d-aa8d-9f981eb6f698_35f94489.jpeg',
+        alt: 'Ifa Olokun dressed in blue shirt, black waistcoat, tie, and carrying a brown leather briefcase outside the Faculty of Law',
+        label: 'Governance & Representation',
+        caption: 'Prepared Leadership · Mediating Between Students & Institutions',
       },
     ],
   },
@@ -430,11 +478,201 @@ export const portfolioData: PortfolioData = {
     ],
   },
   gallery: {
-    heading: 'Portrait, Hospitality & Lifestyle Gallery',
+    heading: 'Portrait, Campus, Hospitality & Lifestyle Gallery',
     intro:
-      'Filter by theme and click any photograph to explore the full frame with keyboard and arrow navigation.',
-    // Fresh photos not repeated immediately above the fold appear first
+      'Browse 27 authentic moments across student leadership, heritage, hospitality, and lifestyle. Filter by theme or tap any photo to view full screen with keyboard navigation.',
+    // Ordered to spotlight standout campus appointments, emerald heritage, and fresh portraits first
     items: [
+      {
+        id: 'nuesa-appointment-closeup',
+        src: '/assets/aistudio/38e611e4-d273-4d35-ab78-1780b94b345b_16c6b4c7.jpeg',
+        alt: 'Ifa Olokun receiving an official NUESA Federal University Lokoja Letter of Appointment as Special Adviser on Special Duties and Welfare',
+        title: 'NUESA Official Appointment',
+        caption: 'Appointed Special Adviser on Special Duties and Welfare at Federal University Lokoja.',
+        category: 'Student Leadership',
+        filterGroup: 'Campus & Leadership',
+        objectPosition: 'object-top',
+      },
+      {
+        id: 'emerald-faculty-portrait',
+        src: '/assets/aistudio/59d5cce5-bd0e-4915-a331-813ab85c9a7d_e0d84ff1.jpeg',
+        alt: 'Ifa Olokun in emerald green traditional attire and velvet cap with beaded IFA pendant outside the Faculty of Education',
+        title: 'Emerald Heritage at FUL',
+        caption: 'Standing proud outside the Faculty of Education wearing the signature beaded IFA pendant.',
+        category: 'Heritage & Identity',
+        filterGroup: 'Heritage & Spiritual',
+        objectPosition: 'object-top',
+      },
+      {
+        id: 'law-statue-red-tie',
+        src: '/assets/aistudio/94287b6e-85e2-4f89-97cc-5e74bdc0dbc1_62ec885b.jpeg',
+        alt: 'Ifa Olokun smiling in a white patterned shirt and red tie beneath the Lady Justice statue at the Faculty of Law',
+        title: 'Voice for Justice',
+        caption: 'Championing fairness, student protection, and peaceful mediation at the Faculty of Law.',
+        category: 'Student Advocacy',
+        filterGroup: 'Campus & Leadership',
+        objectPosition: 'object-top',
+      },
+      {
+        id: 'ifa-olokun-sanctuary',
+        src: '/assets/aistudio/b5230db2-b7c9-4cef-bc90-4f3ef9902b7f_191beec3.jpeg',
+        alt: 'Ifa Olokun seated in white traditional attire and gold cap beneath the framed IFA OLOKUN plaque and framed certificates',
+        title: 'IFA OLOKUN Sanctuary',
+        caption: 'Surrounded by recognition certificates and traditional symbols of peace and sincerity.',
+        category: 'Spiritual Leadership',
+        filterGroup: 'Heritage & Spiritual',
+        objectPosition: 'object-top',
+      },
+      {
+        id: 'nuesa-appointment-team',
+        src: '/assets/aistudio/663a560b-d25f-4a1b-98bd-3d02da061a05_fa7f92e0.jpeg',
+        alt: 'Ifa Olokun holding his NUESA Letter of Appointment with two student union executives on campus',
+        title: 'Welfare Mandate Presentation',
+        caption: 'Joined by fellow student union leaders during the formal presentation of his appointment letter.',
+        category: 'Governance',
+        filterGroup: 'Campus & Leadership',
+        objectPosition: 'object-top',
+      },
+      {
+        id: 'formal-waistcoat-briefcase',
+        src: '/assets/aistudio/37fe61ea-8cfb-4a6d-aa8d-9f981eb6f698_35f94489.jpeg',
+        alt: 'Ifa Olokun in blue dress shirt, black waistcoat, tie, and leather briefcase outside the Faculty of Law',
+        title: 'Executive Presence on Campus',
+        caption: 'Balancing academic discipline, business education, and student representation.',
+        category: 'Student Leadership',
+        filterGroup: 'Campus & Leadership',
+        objectPosition: 'object-top',
+      },
+      {
+        id: 'focus-cap-smile',
+        src: '/assets/aistudio/832fa492-48eb-48b1-b6ae-636e4afb2837_fed5bf79.jpeg',
+        alt: 'Ifa Olokun laughing in white kaftan, blue Focus cap, and FUL student ID lanyard with Lokoja hills behind',
+        title: 'Focused on Purpose',
+        caption: 'Warmth, optimism, and tireless energy across the Federal University Lokoja campus.',
+        category: 'Campus Life',
+        filterGroup: 'Campus & Leadership',
+        objectPosition: 'object-top',
+      },
+      {
+        id: 'royal-purple-closeup',
+        src: '/assets/aistudio/8bbf373b-ac8e-4349-bdd2-7520dac0a2cd_b199556a.jpeg',
+        alt: 'Ifa Olokun smiling in royal purple lace traditional attire, striped fila cap, and university ID badge beside a car',
+        title: 'Royal Purple Tradition',
+        caption: 'Carrying cultural poise into everyday campus leadership and community engagements.',
+        category: 'Cultural Style',
+        filterGroup: 'Heritage & Spiritual',
+        objectPosition: 'object-top',
+      },
+      {
+        id: 'emerald-faculty-full',
+        src: '/assets/aistudio/d0e63b49-e938-49a0-8add-934b686fbc1f_5d7a509c.jpeg',
+        alt: 'Full-length portrait of Ifa Olokun in emerald green native wear beside a black sedan outside Faculty of Education',
+        title: 'Faculty of Education Full Frame',
+        caption: 'Entrepreneur and Business Education scholar rooted in community pride.',
+        category: 'Heritage & Campus',
+        filterGroup: 'Heritage & Spiritual',
+        objectPosition: 'object-top',
+      },
+      {
+        id: 'cream-embroidered-native',
+        src: '/assets/aistudio/9582ab96-c166-48c2-ac90-d56bb70931ec_9646f66a.jpeg',
+        alt: 'Ifa Olokun wearing cream native attire with black embroidered motif walking on campus among students',
+        title: 'Among Fellow Students',
+        caption: 'Accessible leadership grounded in daily connection with students across campus.',
+        category: 'Campus Life',
+        filterGroup: 'Campus & Leadership',
+        objectPosition: 'object-top',
+      },
+      {
+        id: 'orange-floral-campus',
+        src: '/assets/aistudio/71ea837c-a977-4c5c-b804-eb3b3fa1f4a8_620808a9.jpeg',
+        alt: 'Ifa Olokun in terracotta orange floral shirt, linen trousers, yellow sandals, and campus ID badge',
+        title: 'Signature Campus Style',
+        caption: 'Confident, approachable fashion reflecting the King of Lifestyle identity.',
+        category: 'Campus Style',
+        filterGroup: 'Campus & Leadership',
+        objectPosition: 'object-top',
+      },
+      {
+        id: 'pinstripe-campus-smile',
+        src: '/assets/aistudio/0364ee8a-b81e-469c-ae93-f825c87cc2cd_89b868d2.jpeg',
+        alt: 'Ifa Olokun smiling outdoors in a white and burgundy pinstripe two-piece outfit holding car keys',
+        title: 'Entrepreneurs in Motion',
+        caption: 'Moving effortlessly between business operations, hospitality, and campus life.',
+        category: 'Lifestyle & Style',
+        filterGroup: 'Lifestyle & Travel',
+        objectPosition: 'object-top',
+      },
+      {
+        id: 'royal-purple-full',
+        src: '/assets/aistudio/dbbe25ef-517b-4696-8806-9c5640124edf_5728af83.jpeg',
+        alt: 'Full-length portrait of Ifa Olokun in purple lace traditional attire and sunglasses standing by a silver sedan',
+        title: 'Composure & Craft',
+        caption: 'Traditional tailoring paired with effortless confidence outside lecture halls.',
+        category: 'Heritage & Style',
+        filterGroup: 'Heritage & Spiritual',
+        objectPosition: 'object-top',
+      },
+      {
+        id: 'white-kaftan-justice-close',
+        src: '/assets/aistudio/1b1201c7-c0bb-4f38-9290-fa272a0b8780_86e1fefb.jpeg',
+        alt: 'Ifa Olokun in white traditional attire, white cap, and green ID card standing before the Justice statue',
+        title: 'Before the Scales of Justice',
+        caption: 'Standing firm against student harassment and advocating for peaceful resolution.',
+        category: 'Student Advocacy',
+        filterGroup: 'Campus & Leadership',
+        objectPosition: 'object-top',
+      },
+      {
+        id: 'white-kaftan-justice-full',
+        src: '/assets/aistudio/568aa5ac-458e-4ee5-9150-4ffc380ccaba_76ef5cc6.jpeg',
+        alt: 'Full-length view of Ifa Olokun in white traditional outfit beneath Lady Justice outside the Faculty of Law',
+        title: 'Advocate for Fairness',
+        caption: 'A calm, dependable presence dedicated to protecting student dignity.',
+        category: 'Student Advocacy',
+        filterGroup: 'Campus & Leadership',
+        objectPosition: 'object-top',
+      },
+      {
+        id: 'plaid-field-event',
+        src: '/assets/aistudio/8d7b19ea-1002-412b-822a-b5fe3511fbb9_f6cf4f3e.jpeg',
+        alt: 'Ifa Olokun in blue plaid jacket, red plaid trousers, and beaded IFA pendant on an open event field',
+        title: 'Outdoors & Community Events',
+        caption: 'Connecting directly with youth and patrons across lively campus and city gatherings.',
+        category: 'Events & Lifestyle',
+        filterGroup: 'Lifestyle & Travel',
+        objectPosition: 'object-top',
+      },
+      {
+        id: 'iyanifa-plaid-smile',
+        src: '/assets/aistudio/9880fd78-763a-4d86-bb85-f253c0b9e36f_e222ad3e.jpeg',
+        alt: 'Ifa Olokun smiling in blue plaid Diesel jacket with beaded IYANIFA pendant holding water and mini fan',
+        title: 'Joy in Every Season',
+        caption: 'Authentic charisma and easygoing warmth with everyone he meets.',
+        category: 'Lifestyle',
+        filterGroup: 'Lifestyle & Travel',
+        objectPosition: 'object-top',
+      },
+      {
+        id: 'tetfund-steps-casual',
+        src: '/assets/aistudio/69071423-b40f-4044-b597-abaa79fce764_63811c7b.jpeg',
+        alt: 'Ifa Olokun in light blue long-sleeve shirt and black studded trousers standing on campus steps',
+        title: 'Everyday Scholar',
+        caption: 'Casual poise on the steps of the Federal University Lokoja academic block.',
+        category: 'Campus Life',
+        filterGroup: 'Campus & Leadership',
+        objectPosition: 'object-top',
+      },
+      {
+        id: 'tetfund-block-smile',
+        src: '/assets/aistudio/d2b411b0-12f8-41cc-86a3-070465c7acde_f7e09a17.jpeg',
+        alt: 'Ifa Olokun smiling in light blue long-sleeve top and backward cream cap outside the TETFund building',
+        title: 'Light & Resilience',
+        caption: 'Unwavering positivity built through years of perseverance and service.',
+        category: 'Campus Life',
+        filterGroup: 'Campus & Leadership',
+        objectPosition: 'object-top',
+      },
       {
         id: 'royal-blue-agbada',
         src: '/assets/aistudio/579b6f21-4696-47de-9c47-2d7326bb67f7_f0c9f06e.jpeg',

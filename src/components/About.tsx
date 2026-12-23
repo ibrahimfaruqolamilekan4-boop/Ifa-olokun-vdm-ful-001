@@ -11,8 +11,8 @@ export function About() {
     >
       <Reveal className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: Heading & Inclusive Philosophy Quote */}
-          <div className="flex flex-col justify-between gap-8 lg:col-span-5">
+          {/* Left Column: Heading, Sanctuary Portrait & Inclusive Philosophy Quote */}
+          <div className="flex flex-col justify-between gap-6 lg:col-span-5">
             <div>
               <p className="font-mono text-xs font-medium text-[#0D5C3E] dark:text-[#3ECF8E]">
                 {biography.sectionLabel}
@@ -21,6 +21,21 @@ export function About() {
                 {biography.heading}
               </h2>
             </div>
+
+            <figure className="overflow-hidden rounded-2xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16]">
+              <div className="aspect-[4/3] w-full overflow-hidden border-b border-[#E3DDD0] dark:border-[#1E3328] bg-[#FAF7F0] dark:bg-[#0A110E]">
+                <img
+                  src={biography.imageSrc}
+                  alt={biography.imageAlt}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+              <figcaption className="px-5 py-3 font-mono text-xs text-[#A66E1B] dark:text-[#E5B869]">
+                {biography.imageCaption}
+              </figcaption>
+            </figure>
 
             <figure className="rounded-2xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16] p-6 sm:p-7">
               <blockquote className="font-display text-lg sm:text-xl italic leading-relaxed text-[#1A2420] dark:text-[#F4F1EA]">

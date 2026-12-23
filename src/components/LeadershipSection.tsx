@@ -59,6 +59,34 @@ export function LeadershipSection() {
             );
           })}
         </div>
+
+        {/* Visual Proof: Official Appointments & Justice Advocacy */}
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
+          {leadership.proofPhotos.map((photo) => (
+            <figure
+              key={photo.id}
+              className="group overflow-hidden rounded-2xl border border-[#E3DDD0] dark:border-[#1E3328] bg-[#FFFDF8] dark:bg-[#111B16]"
+            >
+              <div className="aspect-[3/4] w-full overflow-hidden border-b border-[#E3DDD0] dark:border-[#1E3328] bg-[#FAF7F0] dark:bg-[#0A110E]">
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </div>
+              <figcaption className="p-4 sm:p-5">
+                <p className="font-mono text-xs font-semibold text-[#A66E1B] dark:text-[#E5B869]">
+                  {photo.label}
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-[#485952] dark:text-[#B9C4BE]">
+                  {photo.caption}
+                </p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </Reveal>
     </section>
   );

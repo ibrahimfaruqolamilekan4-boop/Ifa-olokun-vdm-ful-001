@@ -7,6 +7,7 @@ type GalleryFilter = 'All' | GalleryFilterGroup;
 
 const GALLERY_FILTERS: GalleryFilter[] = [
   'All',
+  'Campus & Leadership',
   'Heritage & Spiritual',
   'Hospitality & Lounge',
   'Lifestyle & Travel',
@@ -113,7 +114,16 @@ export function GallerySection() {
           </div>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 flex items-center justify-between border-t border-[#E3DDD0] dark:border-[#1E3328] pt-5">
+          <p className="font-mono text-xs text-[#5F7169] dark:text-[#8FA197] tabular-nums">
+            Showing {visibleItems.length} of {gallery.items.length} photographs
+          </p>
+          <p className="font-mono text-xs text-[#A66E1B] dark:text-[#E5B869]">
+            Tap any photo to zoom
+          </p>
+        </div>
+
+        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {visibleItems.map((item, idx) => {
             const hasImage = !failedImages[item.id];
             return (

@@ -92,7 +92,7 @@ export function CiaSection({ onOpenBooking }: CiaSectionProps) {
                   {cia.name}
                 </p>
                 <p className="mt-0.5 font-mono text-xs text-[#E5B869]">
-                  Easing Daily Burdens · Empowering Students
+                  {cia.imageCaption}
                 </p>
               </div>
             </div>
